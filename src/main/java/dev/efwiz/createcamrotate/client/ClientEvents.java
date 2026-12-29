@@ -72,10 +72,6 @@ public final class ClientEvents {
         event.register(TOGGLE_KEY);
     }
 
-    private static void onClientTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post ignored) {
-        // Intentionally unused: camera tracking is updated by the client tick below.
-    }
-
     private static void onClientTick(net.neoforged.neoforge.client.event.ClientTickEvent.Post event) {
         Minecraft minecraft = Minecraft.getInstance();
         LocalPlayer player = minecraft.player;
