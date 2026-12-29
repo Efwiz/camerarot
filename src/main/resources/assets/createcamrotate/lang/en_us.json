@@ -1,0 +1,5 @@
+{
+  "key.createcamrotate.toggle": "Toggle Create camera rotation",
+  "message.createcamrotate.enabled": "Create camera rotation enabled",
+  "message.createcamrotate.disabled": "Create camera rotation disabled"
+}
