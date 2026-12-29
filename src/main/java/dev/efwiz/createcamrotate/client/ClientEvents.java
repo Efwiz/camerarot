@@ -100,7 +100,7 @@ public final class ClientEvents {
         float platformYaw=BRIDGE.getPlatformYaw(trackedContraption,trackedKind,partial);
         if(!Float.isFinite(platformYaw)){resetTargetOnly();return;}
         if(!lastPlatformYawValid){lastPlatformYaw=platformYaw;lastPlatformYawValid=true;return;}
-        float delta=Mth.wrapDegrees(platformYaw-lastPlatformYaw);lastPlatformYaw=platformYaw;
+        float delta=-Mth.wrapDegrees(platformYaw-lastPlatformYaw);lastPlatformYaw=platformYaw;
         delta*=ClientConfig.ROTATION_MULTIPLIER.get().floatValue();
         float max=ClientConfig.MAX_DELTA_YAW_PER_FRAME.get().floatValue();
         delta=Mth.clamp(delta,-max,max);
