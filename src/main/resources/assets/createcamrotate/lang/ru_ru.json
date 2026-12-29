@@ -1,0 +1,5 @@
+{
+  "key.createcamrotate.toggle": "Включить/выключить вращение камеры Create",
+  "message.createcamrotate.enabled": "Вращение камеры Create включено",
+  "message.createcamrotate.disabled": "Вращение камеры Create выключено"
+}
