@@ -7,7 +7,7 @@ Client-side camera yaw compensation for standing players on rotating Create cont
 - NeoForge 21.1.268
 - Java 21
 - Create 6.0.10+
-- Mod version 1.0.0
+- Mod version 1.1.0
 
 ## Features
 - Tracks Create's own surface collision records, not just the block beneath the player.
@@ -23,7 +23,7 @@ Use Java 21 and Gradle 9.2.1:
 ```bash
 gradle --no-daemon build
 ```
-The output JAR is `build/libs/createcamrotate-1.0.0.jar`. GitHub Actions runs this build and uploads the JAR as an artifact on each push.
+The output JAR is `build/libs/createcamrotate-1.1.0.jar`. GitHub Actions runs this build and uploads the JAR as an artifact on each push.
 
 ## Install
 Put the JAR into the client `mods` folder. Install Minecraft 1.21.1, NeoForge 21.1.268 and Create 6.0.10+ as usual. The mod is not required on the server.
