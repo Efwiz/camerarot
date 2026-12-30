@@ -8,8 +8,8 @@ version="${mod_version}"
 displayName="${mod_name}"
 displayTest="IGNORE_SERVER_VERSION"
 authors="Efwiz"
-description='''Client-side camera yaw compensation for players standing on rotating Create contraptions.
-No server installation or custom network packets are required.'''
+description='''Client-side camera rotation for players riding rotating Create contraptions.
+Seated camera orientation follows the contraption's local frame, including pitch and roll, with continuous angle handling. No server installation or custom network packets are required.'''
 
 [[dependencies.${mod_id}]]
 modId="neoforge"
