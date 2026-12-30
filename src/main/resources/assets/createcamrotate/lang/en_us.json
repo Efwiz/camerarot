@@ -1,5 +1,14 @@
 {
   "key.createcamrotate.toggle": "Toggle Create camera rotation",
   "message.createcamrotate.enabled": "Create camera rotation enabled",
-  "message.createcamrotate.disabled": "Create camera rotation disabled"
+  "message.createcamrotate.disabled": "Create camera rotation disabled",
+  "screen.createcamrotate.title": "Create Cam Rotate — Settings",
+  "screen.createcamrotate.enabled": "Camera rotation: %s",
+  "screen.createcamrotate.axis.yaw": "Yaw (compass): %s",
+  "screen.createcamrotate.axis.pitch": "Pitch (up / down): %s",
+  "screen.createcamrotate.axis.roll": "Roll (tilt): %s",
+  "screen.createcamrotate.normal": "normal",
+  "screen.createcamrotate.reverse": "reversed",
+  "screen.createcamrotate.reset": "Reset",
+  "screen.createcamrotate.hint": "Press an axis to switch its direction."
 }
