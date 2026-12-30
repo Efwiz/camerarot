@@ -12,6 +12,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.BooleanValue ROTATE_ON_TRAINS;
     public static final ModConfigSpec.BooleanValue ROTATE_ON_MINECARTS;
     public static final ModConfigSpec.BooleanValue DEBUG_LOGGING;
+    public static final ModConfigSpec.BooleanValue REVERSE_YAW;
+    public static final ModConfigSpec.BooleanValue REVERSE_PITCH;
+    public static final ModConfigSpec.BooleanValue REVERSE_ROLL;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -24,8 +27,15 @@ public final class ClientConfig {
         ROTATE_ON_TRAINS = b.define("rotateOnTrains", true);
         ROTATE_ON_MINECARTS = b.define("rotateOnMinecarts", true);
         DEBUG_LOGGING = b.define("debugLogging", false);
+
+        // Defaults: keep the already-correct compass/world yaw direction,
+        // reverse the two aircraft-style tilt axes that were reported backwards.
+        REVERSE_YAW = b.define("reverseYaw", false);
+        REVERSE_PITCH = b.define("reversePitch", true);
+        REVERSE_ROLL = b.define("reverseRoll", true);
         b.pop();
         SPEC = b.build();
     }
+
     private ClientConfig() {}
 }
