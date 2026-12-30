@@ -1,5 +1,14 @@
 {
   "key.createcamrotate.toggle": "Включить/выключить вращение камеры Create",
   "message.createcamrotate.enabled": "Вращение камеры Create включено",
-  "message.createcamrotate.disabled": "Вращение камеры Create выключено"
+  "message.createcamrotate.disabled": "Вращение камеры Create выключено",
+  "screen.createcamrotate.title": "Create Cam Rotate — настройки",
+  "screen.createcamrotate.enabled": "Вращение камеры: %s",
+  "screen.createcamrotate.axis.yaw": "Yaw (по сторонам света): %s",
+  "screen.createcamrotate.axis.pitch": "Pitch (вверх / вниз): %s",
+  "screen.createcamrotate.axis.roll": "Roll (крен): %s",
+  "screen.createcamrotate.normal": "обычно",
+  "screen.createcamrotate.reverse": "обратно",
+  "screen.createcamrotate.reset": "Сбросить",
+  "screen.createcamrotate.hint": "Нажми на ось, чтобы переключить направление."
 }
