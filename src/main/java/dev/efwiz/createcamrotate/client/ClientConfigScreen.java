@@ -23,6 +23,7 @@ public final class ClientConfigScreen extends Screen {
 
         addRenderableWidget(Button.builder(enabledLabel(), button -> {
             ClientConfig.ENABLED.set(!ClientConfig.ENABLED.get());
+            ClientConfig.SPEC.save();
             button.setMessage(enabledLabel());
         }).bounds(left, top, 300, 24).build());
 
@@ -35,6 +36,7 @@ public final class ClientConfigScreen extends Screen {
             ClientConfig.REVERSE_PITCH.set(true);
             ClientConfig.REVERSE_ROLL.set(true);
             ClientConfig.ENABLED.set(true);
+            ClientConfig.SPEC.save();
             rebuildWidgets();
         }).bounds(left, top + 130, 145, 24).build());
 
@@ -45,6 +47,7 @@ public final class ClientConfigScreen extends Screen {
     private void addAxisButton(int x, int y, String axis, ModConfigSpec.BooleanValue value) {
         addRenderableWidget(Button.builder(axisLabel(axis, value.get()), button -> {
             value.set(!value.get());
+            ClientConfig.SPEC.save();
             button.setMessage(axisLabel(axis, value.get()));
         }).bounds(x, y, 300, 24).build());
     }
