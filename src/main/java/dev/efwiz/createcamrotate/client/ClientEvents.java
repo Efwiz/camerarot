@@ -47,6 +47,10 @@ public final class ClientEvents {
     private static boolean seatedMode;
     private static boolean seatedCreateRotationActive;
     private static Quaternionf seatedInitialRotation;
+    private static boolean seatedEulerReferenceValid;
+    private static float lastSeatedYaw;
+    private static float lastSeatedPitch;
+    private static float lastSeatedRoll;
 
     private static boolean requireFreshContact;
     private static boolean lastPlatformYawValid;
@@ -351,11 +355,65 @@ public final class ClientEvents {
             -event.getRoll() * DEG_TO_RAD
         );
         Quaternionf result = new Quaternionf(platformDelta).mul(cameraRotation).normalize();
+        // Decompose relative to the seat frame without allowing Euler's equivalent
+        // solutions to jump by 180 degrees when the seat passes through upside-down.
+        // Both YXZ solutions represent the same quaternion; choose the one nearest
+        // the previous rendered frame. This keeps local pitch limits tied to the
+        // seat's own "floor", even when that floor is vertical or upside-down.
         Vector3f euler = result.getEulerAnglesYXZ(new Vector3f());
+        float yawA = (float) Math.PI - euler.y;
+        float pitchA = -euler.x;
+        float rollA = -euler.z;
 
-        event.setYaw(((float) Math.PI - euler.y) * RAD_TO_DEG);
-        event.setPitch(-euler.x * RAD_TO_DEG);
-        event.setRoll(-euler.z * RAD_TO_DEG);
+        float pitchB = pitchA >= 0.0F
+            ? (float) Math.PI - pitchA
+            : -(float) Math.PI - pitchA;
+        float yawB = yawA + (float) Math.PI;
+        float rollB = rollA + (float) Math.PI;
+
+        float referenceYaw = seatedEulerReferenceValid
+            ? lastSeatedYaw : event.getYaw() * DEG_TO_RAD;
+        float referencePitch = seatedEulerReferenceValid
+            ? lastSeatedPitch : event.getPitch() * DEG_TO_RAD;
+        float referenceRoll = seatedEulerReferenceValid
+            ? lastSeatedRoll : event.getRoll() * DEG_TO_RAD;
+
+        yawA = unwrapNear(yawA, referenceYaw);
+        pitchA = unwrapNear(pitchA, referencePitch);
+        rollA = unwrapNear(rollA, referenceRoll);
+        yawB = unwrapNear(yawB, referenceYaw);
+        pitchB = unwrapNear(pitchB, referencePitch);
+        rollB = unwrapNear(rollB, referenceRoll);
+
+        float costA = angleDistanceSquared(yawA, referenceYaw)
+            + angleDistanceSquared(pitchA, referencePitch)
+            + angleDistanceSquared(rollA, referenceRoll);
+        float costB = angleDistanceSquared(yawB, referenceYaw)
+            + angleDistanceSquared(pitchB, referencePitch)
+            + angleDistanceSquared(rollB, referenceRoll);
+
+        float yaw = costA <= costB ? yawA : yawB;
+        float pitch = costA <= costB ? pitchA : pitchB;
+        float roll = costA <= costB ? rollA : rollB;
+
+        seatedEulerReferenceValid = true;
+        lastSeatedYaw = yaw;
+        lastSeatedPitch = pitch;
+        lastSeatedRoll = roll;
+
+        event.setYaw(yaw * RAD_TO_DEG);
+        event.setPitch(pitch * RAD_TO_DEG);
+        event.setRoll(roll * RAD_TO_DEG);
+    }
+
+    private static float unwrapNear(float angle, float reference) {
+        return angle + (float) (Math.PI * 2.0)
+            * Math.round((reference - angle) / (float) (Math.PI * 2.0));
+    }
+
+    private static float angleDistanceSquared(float a, float b) {
+        float delta = a - b;
+        return delta * delta;
     }
 
     private static void resetTargetOnly() {
@@ -366,6 +424,7 @@ public final class ClientEvents {
         seatedMode = false;
         seatedInitialRotation = null;
         seatedCreateRotationActive = false;
+        seatedEulerReferenceValid = false;
     }
 
     private static void resetTracking() {
